@@ -1,0 +1,2259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharmacology Quiz Master: Respiratory & Gastrointestinal Systems</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4a6cf7;
+            --secondary-color: #6c63ff;
+            --success-color: #28a745;
+            --error-color: #dc3545;
+            --warning-color: #ffc107;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: var(--transition);
+        }
+
+        .quiz-container {
+            width: 100%;
+            max-width: 1000px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .quiz-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 25px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .quiz-title {
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .circular-stat {
+            position: relative;
+            width: 60px;
+            height: 60px;
+        }
+
+        .circular-stat svg {
+            transform: rotate(-90deg);
+        }
+
+        .circular-stat circle {
+            fill: none;
+            stroke-width: 4;
+        }
+
+        .circular-stat .background {
+            stroke: rgba(255, 255, 255, 0.3);
+        }
+
+        .circular-stat .progress {
+            stroke: white;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 0.5s ease;
+        }
+
+        .circular-stat .text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .circular-stat .label {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 10px;
+            white-space: nowrap;
+            opacity: 0.8;
+        }
+
+        .quiz-body {
+            padding: 30px;
+            min-height: 500px;
+            position: relative;
+        }
+
+        .progress-container {
+            margin-bottom: 30px;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 14px;
+            color: var(--dark-color);
+        }
+
+        .quiz-content {
+            display: flex;
+            gap: 30px;
+        }
+
+        .question-section {
+            flex: 1;
+        }
+
+        .bot-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 36px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .question-number {
+            font-size: 14px;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .question-text {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option {
+            background: #f8f9fa;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .option:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+        }
+
+        .option.selected {
+            border-color: var(--primary-color);
+            background: rgba(74, 108, 247, 0.1);
+        }
+
+        .option.correct {
+            border-color: var(--success-color);
+            background: rgba(40, 167, 69, 0.1);
+            animation: correctPulse 0.5s ease;
+        }
+
+        .option.incorrect {
+            border-color: var(--error-color);
+            background: rgba(220, 53, 69, 0.1);
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes correctPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .option-letter {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .option-text {
+            flex: 1;
+        }
+
+        .option-feedback {
+            font-size: 24px;
+            display: none;
+            animation: bounceIn 0.5s ease;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .option.correct .option-feedback,
+        .option.incorrect .option-feedback {
+            display: block;
+        }
+
+        .feedback-container {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 12px;
+            background: #f8f9fa;
+            display: none;
+        }
+
+        .feedback-container.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .feedback-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feedback-text {
+            line-height: 1.5;
+        }
+
+        .quiz-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(74, 108, 247, 0.3);
+        }
+
+        .btn-secondary {
+            background: #e9ecef;
+            color: var(--dark-color);
+        }
+
+        .btn-secondary:hover {
+            background: #dee2e6;
+        }
+
+        .btn-menu {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-menu:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-skip {
+            background: linear-gradient(135deg, var(--warning-color), #ff9800);
+            color: white;
+        }
+
+        .btn-skip:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn:disabled::before {
+            display: none;
+        }
+
+        .quiz-start, .quiz-result {
+            text-align: center;
+            padding: 50px 30px;
+        }
+
+        .quiz-start h2, .quiz-result h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+
+        .quiz-start p, .quiz-result p {
+            font-size: 16px;
+            color: #6c757d;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .section-selector {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            transition: var(--transition);
+            width: 250px;
+            text-align: center;
+        }
+
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .section-desc {
+            font-size: 14px;
+            color: #6c757d;
+        }
+
+        .score-display {
+            font-size: 64px;
+            font-weight: 700;
+            margin: 20px 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .result-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #6c757d;
+        }
+
+        .review-container {
+            margin-top: 30px;
+            text-align: left;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .review-item {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .review-question {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .review-answer {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 5px;
+        }
+
+        .review-correct {
+            color: var(--success-color);
+        }
+
+        .review-incorrect {
+            color: var(--error-color);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--primary-color);
+            animation: confetti-fall 3s linear;
+        }
+
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        .microbiology-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.05;
+            pointer-events: none;
+            background-image: url('https://picsum.photos/seed/microbiology/1200/800.jpg');
+            background-size: cover;
+            z-index: -1;
+        }
+
+        .streak-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+            display: none;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            animation: slideIn 0.5s ease;
+        }
+
+        .streak-indicator.show {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        .streak-fire {
+            font-size: 24px;
+            animation: fire 1s infinite;
+        }
+
+        @keyframes fire {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.1) rotate(-5deg); }
+            75% { transform: scale(1.1) rotate(5deg); }
+        }
+
+        @media (max-width: 768px) {
+            .header-stats {
+                gap: 15px;
+            }
+            
+            .circular-stat {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .circular-stat .text {
+                font-size: 12px;
+            }
+            
+            .quiz-controls {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <div class="microbiology-bg"></div>
+        
+        <!-- Quiz Start Screen -->
+        <div id="quizStart" class="quiz-start">
+            <div class="bot-avatar">
+                <i class="fas fa-robot"></i>
+            </div>
+            <h2>Pharmacology Quiz Master</h2>
+            <p>Test your knowledge on Respiratory and Gastrointestinal Systems. Choose a section to begin your quiz!</p>
+            
+            <div class="section-selector">
+                <div class="section-card" onclick="startQuiz('respiratory')">
+                    <div class="section-icon">🫁</div>
+                    <div class="section-title">Respiratory System</div>
+                    <div class="section-desc">Asthma, COPD, Allergic Rhinitis, Cough</div>
+                </div>
+                <div class="section-card" onclick="startQuiz('gastrointestinal')">
+                    <div class="section-icon">🧪</div>
+                    <div class="section-title">Gastrointestinal System</div>
+                    <div class="section-desc">PUD, GERD, IBD, Emesis, Constipation, Diarrhea</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quiz Body -->
+        <div id="quizBody" class="hidden">
+            <div class="quiz-header">
+                <div class="quiz-title" id="quizTitle">Respiratory System Quiz</div>
+                <div class="header-stats">
+                    <div class="circular-stat">
+                        <svg width="60" height="60">
+                            <circle class="background" cx="30" cy="30" r="26"></circle>
+                            <circle class="progress" id="performanceProgress" cx="30" cy="30" r="26"
+                                    stroke-dasharray="163.36" stroke-dashoffset="163.36"></circle>
+                        </svg>
+                        <div class="text" id="performanceText">0%</div>
+                        <div class="label">Performance</div>
+                    </div>
+                    <div class="circular-stat">
+                        <svg width="60" height="60">
+                            <circle class="background" cx="30" cy="30" r="26"></circle>
+                            <circle class="progress" id="timerProgress" cx="30" cy="30" r="26"
+                                    stroke-dasharray="163.36" stroke-dashoffset="163.36"></circle>
+                        </svg>
+                        <div class="text" id="timerText">0:00</div>
+                        <div class="label">Timer</div>
+                    </div>
+                    <div class="circular-stat">
+                        <svg width="60" height="60">
+                            <circle class="background" cx="30" cy="30" r="26"></circle>
+                            <circle class="progress" id="streakProgress" cx="30" cy="30" r="26"
+                                    stroke-dasharray="163.36" stroke-dashoffset="163.36"></circle>
+                        </svg>
+                        <div class="text" id="streakText">0</div>
+                        <div class="label">Streak</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="quiz-body">
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress" id="progressBar"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span>Question <span id="currentQuestion">1</span> of <span id="totalQuestions">30</span></span>
+                        <span id="scoreDisplay">Score: 0</span>
+                    </div>
+                </div>
+                
+                <div class="quiz-content">
+                    <div class="question-section">
+                        <div class="bot-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="question-number" id="questionNumber">Question 1 of 30</div>
+                        <div class="question-text" id="questionText">Loading question...</div>
+                        
+                        <div class="options-container" id="optionsContainer">
+                            <!-- Options will be dynamically inserted here -->
+                        </div>
+                        
+                        <div class="feedback-container" id="feedbackContainer">
+                            <div class="feedback-title" id="feedbackTitle">
+                                <!-- Feedback title will be inserted here -->
+                            </div>
+                            <div class="feedback-text" id="feedbackText">
+                                <!-- Feedback text will be inserted here -->
+                            </div>
+                        </div>
+                        
+                        <div class="quiz-controls">
+                            <button class="btn btn-menu" id="menuBtn" onclick="showMainMenu()">
+                                <i class="fas fa-home"></i> Main Menu
+                            </button>
+                            <button class="btn btn-secondary" id="prevBtn" onclick="previousQuestion()">
+                                <i class="fas fa-arrow-left"></i> Previous
+                            </button>
+                            <button class="btn btn-skip" id="skipBtn" onclick="skipQuestion()">
+                                <i class="fas fa-forward"></i> Skip
+                            </button>
+                            <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>
+                                Next <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quiz Result Screen -->
+        <div id="quizResult" class="quiz-result hidden">
+            <div class="bot-avatar">
+                <i class="fas fa-robot"></i>
+            </div>
+            <h2>Quiz Completed!</h2>
+            <p id="resultMessage">Great job! You've completed the quiz.</p>
+            
+            <div class="score-display" id="scoreDisplayFinal">0%</div>
+            
+            <div class="result-stats">
+                <div class="stat-item">
+                    <div class="stat-value" id="correctAnswers">0</div>
+                    <div class="stat-label">Correct Answers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="incorrectAnswers">0</div>
+                    <div class="stat-label">Incorrect Answers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="skippedAnswers">0</div>
+                    <div class="stat-label">Skipped Questions</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="bestStreak">0</div>
+                    <div class="stat-label">Best Streak</div>
+                </div>
+            </div>
+            
+            <div class="quiz-controls">
+                <button class="btn btn-secondary" onclick="reviewAnswers()">
+                    <i class="fas fa-eye"></i> Review Answers
+                </button>
+                <button class="btn btn-menu" onclick="showMainMenu()">
+                    <i class="fas fa-home"></i> Main Menu
+                </button>
+                <button class="btn btn-primary" onclick="retakeQuiz()">
+                    <i class="fas fa-redo"></i> Retake Quiz
+                </button>
+            </div>
+            
+            <div class="review-container hidden" id="reviewContainer">
+                <!-- Review items will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+    
+    <div class="streak-indicator" id="streakIndicator">
+        <span class="streak-fire">🔥</span>
+        <span id="streakMessage">Streak: 0</span>
+    </div>
+    
+    <div class="celebration hidden" id="celebration"></div>
+
+    <script>
+        // Quiz Data
+        const quizData = {
+            respiratory: [
+                {
+                    question: "Asthma is characterized as:",
+                    options: [
+                        "A chronic inflammatory disease of the airways with episodes of acute bronchoconstriction",
+                        "An irreversible obstruction of airflow that is progressive",
+                        "An inflammation of the mucous membranes of the nose",
+                        "A defense mechanism of the respiratory system in response to irritants"
+                    ],
+                    correct: 0,
+                    rationale: "Asthma is defined as a chronic inflammatory disease of the airways characterized by episodes of acute bronchoconstriction, as stated in the lecture materials."
+                },
+                {
+                    question: "Which of the following is NOT a common trigger for asthma?",
+                    options: [
+                        "Inhaled allergens (e.g., pollen, animal hair, dust)",
+                        "Air pollutants (e.g., oxidant, smoke, perfume)",
+                        "Viral upper respiratory tract infection",
+                        "Antibiotics such as penicillin"
+                    ],
+                    correct: 3,
+                    rationale: "According to the lecture, common triggers for asthma include inhaled allergens, air pollutants, viral infections, and non-specific stimuli. While medications can trigger asthma, the specific example given was Aspirin, NSAIDs, and β-adrenergic blockers, not antibiotics like penicillin."
+                },
+                {
+                    question: "In asthma, airway obstruction is due to:",
+                    options: [
+                        "Only bronchoconstriction from smooth muscle contraction",
+                        "Bronchoconstriction, inflammation of the bronchial wall, and increased mucus secretion",
+                        "Primarily destruction of alveolar walls",
+                        "Mainly decreased mucosal blood flow"
+                    ],
+                    correct: 1,
+                    rationale: "The lecture states that airway obstruction in asthma is due to bronchoconstriction that results from contraction of bronchial smooth muscle, inflammation of the bronchial wall, and increased secretion of mucus."
+                },
+                {
+                    question: "Which cells release mediators such as histamine, proteolytic enzymes, and inflammatory cytokines like TNF-α in asthma?",
+                    options: [
+                        "Eosinophils",
+                        "Neutrophils",
+                        "Mast cells",
+                        "Basophils"
+                    ],
+                    correct: 2,
+                    rationale: "According to the pathophysiology section, mast cell degranulation releases mediators such as histamine, proteolytic enzymes, and inflammatory cytokines like TNF-α in asthma."
+                },
+                {
+                    question: "COPD differs from asthma primarily in that:",
+                    options: [
+                        "COPD is reversible while asthma is not",
+                        "COPD is characterized by irreversible airflow obstruction while asthma is typically reversible",
+                        "Asthma has more severe symptoms than COPD",
+                        "COPD only affects younger individuals while asthma affects all ages"
+                    ],
+                    correct: 1,
+                    rationale: "The lecture explicitly states that 'although symptoms are similar to asthma, the characteristic irreversible airflow obstruction of COPD is one of the most significant differences between the diseases.'"
+                },
+                {
+                    question: "Which of the following is NOT a component of COPD pathophysiology?",
+                    options: [
+                        "Chronic bronchitis",
+                        "Bronchiolitis with inflammation and mucus hypersecretion",
+                        "Emphysema involving destruction of alveolar walls",
+                        "Primarily allergic inflammation of the airways"
+                    ],
+                    correct: 3,
+                    rationale: "According to the lecture, COPD has several disease components: chronic bronchitis and bronchiolitis (consisting of inflammation and mucus hypersecretion) and emphysema (involving destruction of alveolar walls). Allergic inflammation is more characteristic of asthma."
+                },
+                {
+                    question: "Which clinical feature is more characteristic of COPD than asthma?",
+                    options: [
+                        "Wheezing",
+                        "Cough with production of sputum",
+                        "Chest tightness",
+                        "Rapid respiration"
+                    ],
+                    correct: 1,
+                    rationale: "While many symptoms overlap between asthma and COPD, the lecture specifically mentions 'cough (with the production of sputum)' as a clinical feature of COPD, which is more characteristic of the chronic bronchitis component of COPD."
+                },
+                {
+                    question: "β2-Adrenoceptor agonists work by:",
+                    options: [
+                        "Blocking muscarinic receptors",
+                        "Inhibiting phosphodiesterase to increase cAMP",
+                        "Stimulating β2-adrenoceptors leading to smooth muscle relaxation and bronchodilation",
+                        "Reducing inflammation in bronchial mucosa"
+                    ],
+                    correct: 2,
+                    rationale: "The lecture states that 'Stimulation of β2-adrenoceptors leads to smooth muscle relaxation and bronchodilation.' This is the mechanism of action for β2-agonists like salbutamol and salmeterol."
+                },
+                {
+                    question: "Salbutamol is described as:",
+                    options: [
+                        "A long-acting β2-agonist",
+                        "A short-acting β2-agonist for quick relief",
+                        "An anticholinergic medication",
+                        "A corticosteroid"
+                    ],
+                    correct: 1,
+                    rationale: "According to the lecture, salbutamol is a short-acting β2-agonist used for quick relief, while salmeterol is a long-acting β2-agonist."
+                },
+                {
+                    question: "Anticholinergics used in obstructive airway diseases work by:",
+                    options: [
+                        "Stimulating β2-adrenoceptors",
+                        "Blocking muscarinic receptors (M3)",
+                        "Inhibiting phosphodiesterase",
+                        "Blocking leukotriene receptors"
+                    ],
+                    correct: 1,
+                    rationale: "The lecture states that anticholinergics work by 'Blocking of muscarinic receptors (M3)' with ipratropium bromide as an example."
+                },
+                {
+                    question: "Ipratropium is particularly useful for patients who:",
+                    options: [
+                        "Have severe asthma attacks",
+                        "Are unable to tolerate adrenergic agonists",
+                        "Have allergic rhinitis",
+                        "Need rapid relief from bronchoconstriction"
+                    ],
+                    correct: 1,
+                    rationale: "The lecture mentions that 'Ipratropium is useful in patients who are unable to tolerate adrenergic agonists.'"
+                },
+                {
+                    question: "Xanthines like theophylline work by:",
+                    options: [
+                        "Directly stimulating β2-adrenoceptors",
+                        "Blocking muscarinic receptors",
+                        "Increasing cAMP levels by inhibiting phosphodiesterase",
+                        "Blocking leukotriene receptors"
+                    ],
+                    correct: 2,
+                    rationale: "According to the lecture, xanthines work by '↑ cAMP levels in the bronchial smooth muscle cells by inhibiting phosphodiesterase, an enzyme which catalyses the hydrolysis of cAMP to AMP.'"
+                },
+                {
+                    question: "In COPD, the use of theophylline has largely been replaced by:",
+                    options: [
+                        "Short-acting β2-agonists",
+                        "More effective and tolerable long-acting bronchodilators",
+                        "Inhaled corticosteroids",
+                        "Antileukotrienes"
+                    ],
+                    correct: 1,
+                    rationale: "The lecture explicitly states that 'In COPD, the use of theophylline has largely been replaced by the more effective and tolerable long-acting bronchodilators.'"
+                },
+                {
+                    question: "Corticosteroids work in asthma by:",
+                    options: [
+                        "Immediately causing bronchodilation",
+                        "Depressing the inflammatory response in bronchial mucosa",
+                        "Blocking muscarinic receptors",
+                        "Increasing cAMP levels"
+                    ],
+                    correct: 1,
+                    rationale: "The lecture states that 'Corticosteroids depress the inflammatory response in bronchial mucosa and so diminish bronchial hyperresponsiveness' through several mechanisms including reduced mucosal edema and mucus production."
+                },
+                {
+                    question: "Which of the following is NOT an effect of corticosteroids in asthma?",
+                    options: [
+                        "Reduced mucosal edema and mucus production",
+                        "Decreased local generation of prostaglandins and leukotrienes",
+                        "Adrenoceptor up-regulation",
+                        "Immediate bronchodilation"
+                    ],
+                    correct: 3,
+                    rationale: "According to the lecture, corticosteroids work by reducing mucosal edema and mucus production, decreasing local generation of prostaglandins and leukotrienes, adrenoceptor up-regulation, and reduced eosinophil and mast-cell infiltration. They do not cause immediate bronchodilation like β2-agonists."
+                },
+                {
+                    question: "Inhaled corticosteroids (ICS) are the drugs of first choice in:",
+                    options: [
+                        "Patients with exercise-induced asthma only",
+                        "Patients with any degree of persistent asthma (mild, moderate, or severe)",
+                        "Patients with COPD",
+                        "Patients with allergic rhinitis"
+                    ],
+                    correct: 1,
+                    rationale: "The lecture states that 'Inhaled corticosteroids (ICS) are the drugs of first choice in patients with any degree of persistent asthma (mild, moderate, or severe).'"
+                },
+                {
+                    question: "Severe persistent asthma may require:",
+                    options: [
+                        "Only inhaled corticosteroids",
+                        "The addition of a short course of oral glucocorticoid treatment",
+                        "Only antileukotrienes",
+                        "Only anticholinergics"
+                    ],
+                    correct: 1,
+                    rationale: "According to the lecture, 'Severe persistent asthma may require the addition of a short course of oral glucocorticoid treatment' in addition to inhaled corticosteroids."
+                },
+                {
+                    question: "Chronic maintenance with oral corticosteroids should be reserved due to:",
+                    options: [
+                        "High cost",
+                        "Potential for serious adverse effects (Cushing's syndrome)",
+                        "Lack of effectiveness",
+                        "Drug interactions"
+                    ],
+                    correct: 1,
+                    rationale: "The lecture warns that 'Due to the potential for serious adverse effects (Cushing's syndrome), chronic maintenance with oral corticosteroids should be reserved.'"
+                },
+                {
+                    question: "Oral corticosteroids are recommended for:",
+                    options: [
+                        "Long-term treatment of COPD",
+                        "Short-term treatment of severe asthma exacerbations",
+                        "First-line treatment of allergic rhinitis",
+                        "Treatment of cough"
+                    ],
+                    correct: 1,
+                    rationale: "The lecture states that oral corticosteroids are 'Not recommended for long-term treatment of COPD' but may be used for short courses in severe persistent asthma."
+                },
+                {
+                    question: "Montelukast and zafirlukast are:",
+                    options: [
+                        "β2-adrenoceptor agonists",
+                        "Antagonists at LTD4 receptors",
+                        "Corticosteroids",
+                        "Anticholinergics"
+                    ],
+                    correct: 1,
+                    rationale: "According to the lecture, 'Montelukast and zafirlukast are antagonists at LTD4 receptors with slow onset of activity used prophylactically for many forms of asthma.'"
+                },
+                {
+                    question: "Zileuton works by:",
+                    options: [
+                        "Blocking LTD4 receptors",
+                        "Inhibiting phosphodiesterase",
+                        "Being a selective inhibitor of lipoxygenases (LOX), decreasing formation of all LTs",
+                        "Stimulating β2-adrenoceptors"
+                    ],
+                    correct: 2,
+                    rationale: "The lecture states that 'Zileuton is a selective inhibitor of lipoxygenases (LOX), ↓ formation of all LTs.'"
+                },
+                {
+                    question: "Compared to montelukast and zafirlukast, zileuton has:",
+                    options: [
+                        "A slower onset of action",
+                        "A more rapid onset (1-3 hours)",
+                        "No anti-inflammatory effects",
+                        "More severe side effects"
+                    ],
+                    correct: 1,
+                    rationale: "According to the lecture, zileuton 'has a more rapid onset (1-3 hours)' compared to montelukast and zafirlukast."
+                },
+                {
+                    question: "Allergic rhinitis is defined as:",
+                    options: [
+                        "A chronic inflammatory disease of the airways",
+                        "An inflammation of the mucous membranes of the nose",
+                        "An irreversible obstruction of airflow",
+                        "A defense mechanism of the respiratory system"
+                    ],
+                    correct: 1,
+                    rationale: "The lecture defines allergic rhinitis as 'an inflammation of the mucous membranes of the nose.'"
+                },
+                {
+                    question: "The pathophysiology of allergic rhinitis involves:",
+                    options: [
+                        "Destruction of alveolar walls",
+                        "Interaction of foreign material with mast cells coated with IgE",
+                        "Irreversible airflow obstruction",
+                        "Decreased mucus production"
+                    ],
+                    correct: 1,
+                    rationale: "According to the lecture, 'The foreign material interacts with mast cells coated with IgE generated in response to a previous allergen exposure' in allergic rhinitis."
+                },
+                {
+                    question: "Which of the following is NOT a clinical feature of allergic rhinitis?",
+                    options: [
+                        "Sneezing",
+                        "Itchy nose/eyes",
+                        "Watery rhinorrhea",
+                        "Wheezing"
+                    ],
+                    correct: 3,
+                    rationale: "The lecture lists the clinical features of allergic rhinitis as sneezing, itchy nose/eyes, watery rhinorrhea, and nasal congestion. Wheezing is more characteristic of asthma."
+                },
+                {
+                    question: "First-generation antihistamines like diphenhydramine and chlorpheniramine:",
+                    options: [
+                        "Are preferred due to lack of adverse effects",
+                        "Are not preferred due to adverse effects such as sedation and performance impairment",
+                        "Have no effect on allergic rhinitis symptoms",
+                        "Are only available by prescription"
+                    ],
+                    correct: 1,
+                    rationale: "The lecture states that 'First-generation diphenhydramine and Chlorpheniramine are not preferred due to adverse effects, such as sedation, performance impairment.'"
+                },
+                {
+                    question: "Second-generation antihistamines:",
+                    options: [
+                        "Include diphenhydramine and chlorpheniramine",
+                        "Include fexofenadine, loratadine, and cetirizine and are generally better tolerated",
+                        "Are not effective for allergic rhinitis",
+                        "Cause significant sedation"
+                    ],
+                    correct: 1,
+                    rationale: "According to the lecture, 'Second-generation antihistamines: (fexofenadine, loratadine, and cetirizine) are generally better tolerated' than first-generation antihistamines."
+                },
+                {
+                    question: "Decongestants work by:",
+                    options: [
+                        "Blocking histamine receptors",
+                        "Causing vasoconstriction of nasal blood vessels, limiting edema and nasal secretions",
+                        "Reducing inflammation in the nasal mucosa",
+                        "Increasing mucus production"
+                    ],
+                    correct: 1,
+                    rationale: "The lecture explains that decongestants are 'Sympathomimetic >> vasoconstriction of nasal blood vessels, limiting oedema and nasal secretions.'"
+                },
+                {
+                    question: "A potential adverse effect of decongestants is:",
+                    options: [
+                        "Increased nasal congestion",
+                        "Re-bound nasal congestion on withdrawal",
+                        "Severe sedation",
+                        "Bronchoconstriction"
+                    ],
+                    correct: 1,
+                    rationale: "According to the lecture, one adverse effect of decongestants is 'Re-bound nasal congestion on withdrawal.'"
+                },
+                {
+                    question: "Corticosteroids used for allergic rhinitis:",
+                    options: [
+                        "Are only effective when administered orally",
+                        "Are very effective when administered as nasal sprays with minimal systemic absorption",
+                        "Are not recommended for allergic rhinitis",
+                        "Have severe systemic side effects"
+                    ],
+                    correct: 1,
+                    rationale: "The lecture states that corticosteroids like beclomethasone, budesonide, and fluticasone are 'Very effective when administered as nasal sprays' and that 'Systemic absorption is minimal, and side effects of intranasal corticosteroid treatment are localized.'"
+                },
+                {
+                    question: "Coughing is described as:",
+                    options: [
+                        "A pathological symptom that should always be suppressed",
+                        "An important defense mechanism of the respiratory system in response to irritants",
+                        "Only associated with respiratory infections",
+                        "A symptom exclusively of asthma"
+                    ],
+                    correct: 1,
+                    rationale: "The lecture defines coughing as 'an important defense mechanism of the respiratory system in response to irritants.'"
+                },
+                {
+                    question: "Antitussives work by:",
+                    options: [
+                        "Increasing mucus production",
+                        "Inhibiting the cough reflex",
+                        "Causing bronchodilation",
+                        "Reducing inflammation"
+                    ],
+                    correct: 1,
+                    rationale: "According to the lecture, antitussives 'inhibit the cough reflex' either by reducing receptor activation or by reducing the sensitivity of the 'cough center'."
+                },
+                {
+                    question: "Codeine works as an antitussive by:",
+                    options: [
+                        "Reducing receptor activation",
+                        "Reducing the sensitivity of the 'cough center'",
+                        "Breaking down respiratory mucus",
+                        "Causing bronchodilation"
+                    ],
+                    correct: 1,
+                    rationale: "The lecture classifies codeine as an opioid that works by reducing the sensitivity of the 'cough center' to inhibit the cough reflex."
+                },
+                {
+                    question: "Dextromethorphan is described as:",
+                    options: [
+                        "A natural opioid with strong analgesic effects",
+                        "A synthetic derivative of morphine that has no analgesic effects in antitussive doses",
+                        "A mucolytic agent",
+                        "A decongestant"
+                    ],
+                    correct: 1,
+                    rationale: "According to the lecture, 'Dextromethorphan is a synthetic derivative of morphine that has no analgesic effects in antitussive doses.'"
+                },
+                {
+                    question: "Mucolytics and expectorants work by:",
+                    options: [
+                        "Inhibiting the cough reflex",
+                        "Reducing the viscosity of bronchial secretions",
+                        "Causing vasoconstriction of nasal blood vessels",
+                        "Blocking histamine receptors"
+                    ],
+                    correct: 1,
+                    rationale: "The lecture states that mucolytics and expectorants 'reduce the viscosity of bronchial secretions.'"
+                },
+                {
+                    question: "N-acetylcysteine works as a mucolytic by:",
+                    options: [
+                        "Stimulating opioid receptors in the bowel",
+                        "Helping to break down respiratory mucus and enhance clearance",
+                        "Causing water retention in the intestine",
+                        "Becoming emulsified with the stool"
+                    ],
+                    correct: 1,
+                    rationale: "According to the lecture, N-acetylcysteine 'helps to break down respiratory mucus and enhance clearance' as a mucolytic agent."
+                }
+            ],
+            gastrointestinal: [
+                {
+                    question: "Peptic Ulcer Disease (PUD) is defined as:",
+                    options: [
+                        "An inflammation of the mucous membranes of the nose",
+                        "A lesion in the lining (mucosa) of the stomach caused by digestive action of pepsin and stomach acid HCL",
+                        "A chronic inflammatory disease of the airways",
+                        "A condition of having at least three loose bowel movements"
+                    ],
+                    correct: 1,
+                    rationale: "The lecture defines Peptic Ulcer Disease (PUD) as 'a lesion in the lining (mucosa) of the stomach caused by digestive action of pepsin and stomach acid HCL.'"
+                },
+                {
+                    question: "Which of the following is NOT a common etiology of PUD?",
+                    options: [
+                        "Helicobacter pylori infection",
+                        "NSAID use",
+                        "Stress",
+                        "Viral upper respiratory tract infection"
+                    ],
+                    correct: 3,
+                    rationale: "According to the lecture, common etiologies of PUD include lifestyle factors (smoking, acid drinks, medications NSAIDs), Helicobacter pylori infection, and stress. Viral upper respiratory tract infection is not mentioned as a cause of PUD."
+                },
+                {
+                    question: "The mucosal defenses against acid/enzyme attack in the stomach consist of:",
+                    options: [
+                        "Only the gastric mucous barrier",
+                        "Only prostaglandins E2 and I2",
+                        "The gastric mucous barrier and the surface epithelium requiring prostaglandins",
+                        "Only increased mucosal blood flow"
+                    ],
+                    correct: 2,
+                    rationale: "The lecture states that 'The mucosal defenses against acid/enzyme attack consist of: The gastric mucous barrier in the pyloric region... and The surface epithelium, which requires prostaglandins E2 and I2.'"
+                },
+                {
+                    question: "Which of the following is NOT a protective factor for the stomach lining?",
+                    options: [
+                        "Prostaglandin",
+                        "Mucus",
+                        "Bicarbonate",
+                        "Pepsin"
+                    ],
+                    correct: 3,
+                    rationale: "According to the lecture, protective factors include prostaglandin, mucus, bicarbonate, mucosal blood flow, and cell-cell tight junctions. Pepsin is listed as an aggravating factor, not a protective one."
+                },
+                {
+                    question: "Which of the following is an aggravating factor for the stomach lining?",
+                    options: [
+                        "Mucosal blood flow",
+                        "Cell-cell tight junction",
+                        "NSAIDs",
+                        "Prostaglandin"
+                    ],
+                    correct: 2,
+                    rationale: "The lecture lists NSAIDs as an aggravating factor for the stomach lining, along with HCl, pepsin, and Helicobacter pylori."
+                },
+                {
+                    question: "Factors that increase HCl secretion include:",
+                    options: [
+                        "Prostaglandins",
+                        "Mucus production",
+                        "Anxiety, burns, stressful conditions, NSAIDs, H. pylori",
+                        "Bicarbonate secretion"
+                    ],
+                    correct: 2,
+                    rationale: "According to the lecture, factors increasing HCl secretion include anxiety, burns, stressful conditions, NSAIDs, and H. pylori."
+                },
+                {
+                    question: "A potential complication of PUD is:",
+                    options: [
+                        "Nasal congestion",
+                        "Wheezing",
+                        "Bleeding, perforation, or obstruction",
+                        "Sneezing"
+                    ],
+                    correct: 2,
+                    rationale: "The lecture lists complications of PUD as bleeding, perforation, and obstruction."
+                },
+                {
+                    question: "Gastroesophageal Reflux Disease (GERD) is caused by:",
+                    options: [
+                        "Increased production of stomach acid",
+                        "Loss of tone of the lower esophageal sphincter or a rise in intra-abdominal pressure",
+                        "Helicobacter pylori infection",
+                        "Decreased mucus production in the stomach"
+                    ],
+                    correct: 1,
+                    rationale: "The lecture states that GERD is caused by 'Loss of tone of the lower esophageal sphincter, or a rise in intra-abdominal pressure.'"
+                },
+                {
+                    question: "Which of the following is NOT a precipitant of GERD?",
+                    options: [
+                        "Fatty food, alcohol, caffeine",
+                        "Smoking",
+                        "Obesity and pregnancy",
+                        "Increased mucus production"
+                    ],
+                    correct: 3,
+                    rationale: "According to the lecture, precipitants of GERD include food (fatty food, alcohol, caffeine), smoking, obesity, and pregnancy. Increased mucus production is not mentioned as a precipitant of GERD."
+                },
+                {
+                    question: "A characteristic clinical feature of GERD is:",
+                    options: [
+                        "Epigastric pain",
+                        "Heartburn (an uncomfortable burning sensation behind the breastbone)",
+                        "Bloody diarrhea",
+                        "Nasal congestion"
+                    ],
+                    correct: 1,
+                    rationale: "The lecture identifies heartburn as a characteristic clinical feature of GERD, describing it as 'an uncomfortable burning sensation behind the breastbone.'"
+                },
+                {
+                    question: "Drugs used in the treatment of acid-peptic disorders may be divided into:",
+                    options: [
+                        "Only agents that reduce intragastric acidity",
+                        "Only agents that promote mucosal defense",
+                        "Agents that reduce intragastric acidity and agents that promote mucosal defense",
+                        "Only antimicrobial agents"
+                    ],
+                    correct: 2,
+                    rationale: "The lecture states that 'Drugs used in the treatment of acid-peptic disorders may be divided into two classes: agents that reduce intragastric acidity and agents that promote mucosal defense.'"
+                },
+                {
+                    question: "Proton Pump Inhibitors (PPIs) work by:",
+                    options: [
+                        "Competitively blocking the binding of histamine to H2 receptors",
+                        "Being weak bases that react with gastric acid to form water and a salt",
+                        "Being irreversible, direct inhibitors of the proton pump (K+/H+ antiport) in the gastric parietal cell",
+                        "Increasing mucus and bicarbonate secretion"
+                    ],
+                    correct: 2,
+                    rationale: "According to the lecture, PPIs work as 'Irreversible, direct inhibitors of the proton pump (K+/H+ antiport) in the gastric parietal cell.'"
+                },
+                {
+                    question: "Which of the following is NOT a PPI?",
+                    options: [
+                        "Omeprazole",
+                        "Lansoprazole",
+                        "Ranitidine",
+                        "None of the above (all are PPIs)"
+                    ],
+                    correct: 2,
+                    rationale: "The lecture lists omeprazole and lansoprazole as examples of PPIs. Ranitidine is mentioned later as a Histamine (H2) Receptor Blocker, not a PPI."
+                },
+                {
+                    question: "PPIs are indicated for:",
+                    options: [
+                        "Short-term treatment of peptic ulcers, eradication of H. pylori, and severe GERD",
+                        "Long-term treatment of constipation",
+                        "Treatment of allergic rhinitis",
+                        "Management of cough"
+                    ],
+                    correct: 0,
+                    rationale: "The lecture states that PPIs are indicated for 'Short-term treatment of peptic ulcers, eradication of H. pylori, and severe GERD.'"
+                },
+                {
+                    question: "A common adverse effect of PPIs is:",
+                    options: [
+                        "Severe sedation",
+                        "Diarrhea, nausea, GI disturbance, and headache",
+                        "Bronchoconstriction",
+                        "Increased mucus production"
+                    ],
+                    correct: 1,
+                    rationale: "According to the lecture, adverse effects of PPIs include diarrhea, nausea, GI disturbance, and headache."
+                },
+                {
+                    question: "Misoprostol works by:",
+                    options: [
+                        "Inhibiting the proton pump",
+                        "Blocking H2 receptors",
+                        "Being a PGE1 analog, which is cytoprotective →↑ mucus and bicarbonate secretion and ↓ HCl secretion",
+                        "Neutralizing gastric acid"
+                    ],
+                    correct: 2,
+                    rationale: "The lecture describes misoprostol as 'PGE1 analog, which is cytoprotective →↑ mucus and bicarbonate secretion and ↓ HCl secretion.'"
+                },
+                {
+                    question: "Misoprostol is indicated for:",
+                    options: [
+                        "Treatment of H. pylori infection",
+                        "NSAID-induced ulcers",
+                        "Severe GERD",
+                        "Treatment of constipation"
+                    ],
+                    correct: 1,
+                    rationale: "According to the lecture, misoprostol is indicated for 'NSAID-induced ulcers.'"
+                },
+                {
+                    question: "Misoprostol is contraindicated in:",
+                    options: [
+                        "Patients with GERD",
+                        "Patients with H. pylori infection",
+                        "Pregnancy, as it can stimulate uterine contractions and cause miscarriage",
+                        "Patients with diarrhea"
+                    ],
+                    correct: 2,
+                    rationale: "The lecture warns that misoprostol is 'Contraindicated in pregnancy, since it can stimulate uterine contractions and cause miscarriage.'"
+                },
+                {
+                    question: "Triple therapy for H. pylori-associated ulcer consists of:",
+                    options: [
+                        "Three different antibiotics",
+                        "A proton pump inhibitor twice daily, clarithromycin, and amoxicillin (or metronidazole in penicillin-allergic patients)",
+                        "Three different PPIs",
+                        "Antacids, H2 blockers, and PPIs"
+                    ],
+                    correct: 1,
+                    rationale: "According to the lecture, triple therapy for H. pylori consists of 'A proton pump inhibitor twice daily, clarithromycin, and amoxicillin (Metronidazole may be used in penicillin-allergic patients).'"
+                },
+                {
+                    question: "If H. pylori is not eradicated after triple therapy, the next step may be:",
+                    options: [
+                        "Increasing the dose of PPI",
+                        "Quadruple therapy – omeprazole, two antibiotics and bismuth chelate",
+                        "Switching to antacids only",
+                        "Surgical intervention"
+                    ],
+                    correct: 1,
+                    rationale: "The lecture states that if H. pylori is not eradicated after therapy, 'Quadruple therapy – Omeprazole, two antibiotics and bismuth chelate' may be used."
+                },
+                {
+                    question: "Antacids work by:",
+                    options: [
+                        "Inhibiting the proton pump",
+                        "Blocking H2 receptors",
+                        "Being weak bases that react with gastric acid to form water and a salt to diminish gastric acidity",
+                        "Increasing mucus production"
+                    ],
+                    correct: 2,
+                    rationale: "The lecture explains that 'Antacids are weak bases that react with gastric acid to form water and a salt to diminish gastric acidity.'"
+                },
+                {
+                    question: "Which of the following is NOT an antacid?",
+                    options: [
+                        "NaHCO3 (sodium bicarbonate)",
+                        "KHCO3 (potassium carbonate)",
+                        "CaCO3 (calcium carbonate)",
+                        "Omeprazole"
+                    ],
+                    correct: 3,
+                    rationale: "The lecture lists NaHCO3, KHCO3, CaCO3, Mg(OH)2, and Al(OH)3 as antacids. Omeprazole is a PPI, not an antacid."
+                },
+                {
+                    question: "A difference between aluminum hydroxide and magnesium hydroxide antacids is:",
+                    options: [
+                        "Aluminum hydroxide tends to cause diarrhea, whereas magnesium hydroxide tends to produce constipation",
+                        "Aluminum hydroxide tends to cause constipation, whereas magnesium hydroxide tends to produce diarrhea",
+                        "Aluminum hydroxide is more effective than magnesium hydroxide",
+                        "Magnesium hydroxide is contraindicated in renal impairment"
+                    ],
+                    correct: 1,
+                    rationale: "According to the lecture, 'Aluminum hydroxide tends to cause constipation, whereas magnesium hydroxide tends to produce diarrhea.'"
+                },
+                {
+                    question: "Antacids are contraindicated in:",
+                    options: [
+                        "Patients with GERD",
+                        "Patients with H. pylori infection",
+                        "Renal impairment",
+                        "Patients with NSAID-induced ulcers"
+                    ],
+                    correct: 2,
+                    rationale: "The lecture states that antacids are 'Contraindicated: renal impairment.'"
+                },
+                {
+                    question: "Histamine (H2) Receptor Blockers work by:",
+                    options: [
+                        "Irreversibly inhibiting the proton pump",
+                        "Being weak bases that neutralize gastric acid",
+                        "Competitively and reversibly blocking the binding of histamine to H2 receptors",
+                        "Increasing mucus and bicarbonate secretion"
+                    ],
+                    correct: 2,
+                    rationale: "The lecture explains that H2 receptor blockers work by 'Competitively reversible blocking the binding of histamine to H2 receptors, these agents reduce the secretion of gastric acid.'"
+                },
+                {
+                    question: "Compared to PPIs, H2-receptor antagonists:",
+                    options: [
+                        "Reduce acid production to the same extent as PPIs",
+                        "Do not reduce acid production to the same extent as PPIs, but do relieve the pain of ulcer and promote healing",
+                        "Are more effective than PPIs",
+                        "Have no effect on ulcer healing"
+                    ],
+                    correct: 1,
+                    rationale: "According to the lecture, 'H2-receptor antagonists do not reduce acid production to the same extent as PPIs, but do relieve the pain of ulcer and promote healing.'"
+                },
+                {
+                    question: "Nausea is defined as:",
+                    options: [
+                        "Forcible emptying of gastric contents",
+                        "An unpleasant feeling that often precedes vomiting",
+                        "Inflammation of the stomach lining",
+                        "Increased production of stomach acid"
+                    ],
+                    correct: 1,
+                    rationale: "The lecture defines nausea as 'Unpleasant feeling that often precedes vomiting.'"
+                },
+                {
+                    question: "Emesis (vomiting) is defined as:",
+                    options: [
+                        "An unpleasant feeling that often precedes vomiting",
+                        "Forcible emptying of gastric, and occasionally, intestinal contents",
+                        "Inflammation of the mucous membranes of the nose",
+                        "A defense mechanism of the respiratory system"
+                    ],
+                    correct: 1,
+                    rationale: "The lecture defines emesis (vomiting) as 'Forcible emptying of gastric, and occasionally, intestinal contents.'"
+                },
+                {
+                    question: "Which of the following is NOT a common etiology of emesis?",
+                    options: [
+                        "Side effects of drugs (chemotherapy, opioid, general anesthesia, digoxin)",
+                        "Motion sickness",
+                        "Constipation",
+                        "Early pregnancy"
+                    ],
+                    correct: 2,
+                    rationale: "According to the lecture, common etiologies of emesis include side effects of drugs, motion sickness, early pregnancy, and numerous disease states. Constipation is not mentioned as a cause of emesis."
+                },
+                {
+                    question: "The chemoreceptor trigger zone (CTZ) has receptors for:",
+                    options: [
+                        "D2 receptor and Serotonin 5HT3 receptor",
+                        "Histamin (H1) receptor and Muscarinic (M1) receptor",
+                        "Only serotonin receptors",
+                        "Only dopamine receptors"
+                    ],
+                    correct: 0,
+                    rationale: "The lecture states that the chemoreceptor trigger zone (CTZ) has D2 receptor and Serotonin 5HT3 receptor."
+                },
+                {
+                    question: "The vomiting center (VC) in the medulla has receptors for:",
+                    options: [
+                        "Only D2 receptors",
+                        "Only 5HT3 receptors",
+                        "Histamin (H1) receptor, Muscarinic (M1) receptor, and Serotonin 5HT3 receptor",
+                        "Only H1 receptors"
+                    ],
+                    correct: 2,
+                    rationale: "According to the lecture, the vomiting center (VC) in the medulla has Histamin (H1) receptor, Muscarinic (M1) receptor, and Serotonin 5HT3 receptor."
+                },
+                {
+                    question: "Scopolamine works as an antiemetic by:",
+                    options: [
+                        "Blocking dopamine receptors",
+                        "Blocking serotonin 5-HT3 receptors",
+                        "Being a muscarinic M1 receptor antagonist",
+                        "Blocking histamine H1 receptors"
+                    ],
+                    correct: 2,
+                    rationale: "The lecture states that scopolamine is a 'Muscarinic M1 receptor antagonist' used for motion sickness."
+                },
+                {
+                    question: "Diphenhydramine works as an antiemetic by:",
+                    options: [
+                        "Blocking dopamine receptors",
+                        "Blocking serotonin 5-HT3 receptors",
+                        "Being a muscarinic M1 receptor antagonist",
+                        "Being an H1-receptor antagonist"
+                    ],
+                    correct: 3,
+                    rationale: "According to the lecture, diphenhydramine is an 'H1-receptor antagonist' used for motion sickness."
+                },
+                {
+                    question: "Prochlorperazine and promethazine work as antiemetics by:",
+                    options: [
+                        "Blocking dopamine receptors",
+                        "Blocking serotonin 5-HT3 receptors",
+                        "Being muscarinic M1 receptor antagonists",
+                        "Being H1-receptor antagonists"
+                    ],
+                    correct: 0,
+                    rationale: "The lecture states that prochlorperazine and promethazine 'acts by blocking dopamine receptors' and are used for emetogenic chemotherapeutic agents."
+                },
+                {
+                    question: "Domperidone works as an antiemetic by:",
+                    options: [
+                        "Blocking dopamine receptors",
+                        "Blocking serotonin 5-HT3 receptors",
+                        "Being a muscarinic M1 receptor antagonist",
+                        "Being an H1-receptor antagonist"
+                    ],
+                    correct: 0,
+                    rationale: "According to the lecture, domperidone is a 'Dopamine D2 receptor antagonist' with potent anti-emetic action."
+                },
+                {
+                    question: "Ondansetron works as an antiemetic by:",
+                    options: [
+                        "Blocking dopamine receptors",
+                        "Blocking serotonin 5-HT3 receptors",
+                        "Being a muscarinic M1 receptor antagonist",
+                        "Being an H1-receptor antagonist"
+                    ],
+                    correct: 1,
+                    rationale: "The lecture states that ondansetron is a 'Serotonin 5-HT3 receptor antagonist' used for chemotherapy induced nausea and vomiting."
+                },
+                {
+                    question: "Inflammatory Bowel Disease (IBD) includes:",
+                    options: [
+                        "Only ulcerative colitis",
+                        "Only Crohn's disease",
+                        "Ulcerative colitis and Crohn's disease",
+                        "GERD and PUD"
+                    ],
+                    correct: 2,
+                    rationale: "The lecture defines IBD as 'a group of inflammatory conditions of the colon and small intestine' which includes ulcerative colitis and Crohn's disease."
+                },
+                {
+                    question: "Ulcerative colitis is characterized by:",
+                    options: [
+                        "Patchy transmural inflammation that may affect any part of GI tract",
+                        "Diffuse mucosal inflammation limited to the colon",
+                        "Inflammation of the mucous membranes of the nose",
+                        "Irreversible obstruction of airflow"
+                    ],
+                    correct: 1,
+                    rationale: "According to the lecture, ulcerative colitis is characterized by 'Diffuse mucosal inflammation limited to the colon.'"
+                },
+                {
+                    question: "Crohn's disease is characterized by:",
+                    options: [
+                        "Diffuse mucosal inflammation limited to the colon",
+                        "Patchy transmural inflammation that may affect any part of GI tract",
+                        "Inflammation of the mucous membranes of the nose",
+                        "Irreversible obstruction of airflow"
+                    ],
+                    correct: 1,
+                    rationale: "The lecture describes Crohn's disease as having 'Patchy transmural inflammation' that 'May affect any part of GI tract.'"
+                },
+                {
+                    question: "A clinical feature of ulcerative colitis is:",
+                    options: [
+                        "Abdominal pain, diarrhea, weight loss, intestinal obstruction",
+                        "Bloody diarrhea, colic (abdominal pain), tenesmus (feeling of constantly needing to pass stools)",
+                        "Heartburn",
+                        "Nasal congestion"
+                    ],
+                    correct: 1,
+                    rationale: "According to the lecture, clinical features of ulcerative colitis include 'Bloody diarrhea, colic (abdominal pain), tenesmus (feeling of constantly needing to pass stools).'"
+                },
+                {
+                    question: "Mesalamine works in IBD by:",
+                    options: [
+                        "Being a compound consisting of single 5-aminosalicylates (5-ASA) molecules enclosed within an enteric coat or a semipermeable membrane",
+                        "Inhibiting the proton pump",
+                        "Blocking H2 receptors",
+                        "Being a weak base that neutralizes gastric acid"
+                    ],
+                    correct: 0,
+                    rationale: "The lecture describes mesalamine as 'compounds consist of single 5-aminosalicylates (5-ASA) molecules enclosed within an enteric coat or a semipermeable membrane' used for IBD."
+                },
+                {
+                    question: "Constipation is defined as:",
+                    options: [
+                        "A condition of having at least three loose bowel movements",
+                        "A decrease in frequency and liquidity of stool compared to the normal pattern",
+                        "Forcible emptying of gastric contents",
+                        "Inflammation of the mucous membranes of the nose"
+                    ],
+                    correct: 1,
+                    rationale: "The lecture defines constipation as 'a decrease in frequency and liquidity of stool compared to the normal pattern.'"
+                },
+                {
+                    question: "The first-line treatment for constipation is:",
+                    options: [
+                        "Laxatives",
+                        "Dietary modification",
+                        "Antidiarrheals",
+                        "Antibiotics"
+                    ],
+                    correct: 1,
+                    rationale: "According to the lecture, constipation is 'Usually effectively treated with dietary modification. Laxatives can be used only if this fails.'"
+                },
+                {
+                    question: "Bisacodyl works as a laxative by:",
+                    options: [
+                        "Causing water retention and intestinal distension",
+                        "Being a nonabsorbable salt that holds water in the intestine by osmosis",
+                        "Being a potent stimulant of the colon that acts directly on nerve fibers in the mucosa",
+                        "Becoming emulsified with the stool to produce softer feces"
+                    ],
+                    correct: 2,
+                    rationale: "The lecture states that bisacodyl 'is a potent stimulant of the colon. It acts directly on nerve fibers in the mucosa of the colon.'"
+                },
+                {
+                    question: "Psyllium works as a laxative by:",
+                    options: [
+                        "Being a potent stimulant of the colon",
+                        "Causing water retention and intestinal distension, thereby increasing peristaltic activity",
+                        "Being a nonabsorbable salt that holds water in the intestine by osmosis",
+                        "Becoming emulsified with the stool to produce softer feces"
+                    ],
+                    correct: 1,
+                    rationale: "According to the lecture, psyllium works by 'causing water retention and intestinal distension, thereby increasing peristaltic activity' as a bulk laxative."
+                },
+                {
+                    question: "Magnesium citrate and magnesium hydroxide work as laxatives by:",
+                    options: [
+                        "Being potent stimulants of the colon",
+                        "Causing water retention and intestinal distension",
+                        "Being nonabsorbable salts that hold water in the intestine by osmosis",
+                        "Becoming emulsified with the stool to produce softer feces"
+                    ],
+                    correct: 2,
+                    rationale: "The lecture explains that magnesium citrate and magnesium hydroxide 'are nonabsorbable salts (anions and cations) that hold water in the intestine by osmosis' as osmotic laxatives."
+                },
+                {
+                    question: "Docusate works as a laxative by:",
+                    options: [
+                        "Being a potent stimulant of the colon",
+                        "Causing water retention and intestinal distension",
+                        "Being a nonabsorbable salt that holds water in the intestine by osmosis",
+                        "Being a surface-active agent that becomes emulsified with the stool to produce softer feces"
+                    ],
+                    correct: 3,
+                    rationale: "According to the lecture, docusate is a stool softener that works as a 'Surface-active agents that become emulsified with the stool produce softer feces and ease passage of stool.'"
+                },
+                {
+                    question: "Mineral oil and glycerin suppositories work as laxatives by:",
+                    options: [
+                        "Being potent stimulants of the colon",
+                        "Causing water retention and intestinal distension",
+                        "Being nonabsorbable salts that hold water in the intestine by osmosis",
+                        "Being lubricants that facilitate the passage of hard stools"
+                    ],
+                    correct: 3,
+                    rationale: "The lecture states that mineral oil and glycerin suppositories 'are lubricants and act by facilitating the passage of hard stools' as lubricant laxatives."
+                },
+                {
+                    question: "Diarrhea is defined as:",
+                    options: [
+                        "A decrease in frequency and liquidity of stool",
+                        "A condition of having at least three loose or liquid bowel movements (or more frequently than usual)",
+                        "Forcible emptying of gastric contents",
+                        "Inflammation of the mucous membranes of the nose"
+                    ],
+                    correct: 1,
+                    rationale: "The lecture defines diarrhea as 'a condition of having at least three loose or liquid bowel movements (or more frequently than usual).'"
+                },
+                {
+                    question: "Factors contributing to diarrhea include:",
+                    options: [
+                        "Decreased motility of the gastrointestinal tract and increased absorption of fluid",
+                        "Increased motility of the gastrointestinal tract and decreased absorption of fluid",
+                        "Only bacterial infections",
+                        "Only viral infections"
+                    ],
+                    correct: 1,
+                    rationale: "According to the lecture, factors contributing to diarrhea include 'Increased motility of the gastrointestinal tract and decreased absorption of fluid.'"
+                },
+                {
+                    question: "The principles of management for diarrhea include:",
+                    options: [
+                        "Only drug therapy",
+                        "Only treatment of fluid depletion",
+                        "Treatment of fluid depletion, maintenance of nutrition & electrolyte balance, drug therapy, and treatment of complications",
+                        "Only maintenance of nutrition & electrolyte balance"
+                    ],
+                    correct: 2,
+                    rationale: "The lecture lists the principles of management for diarrhea as 'Treatment of fluid depletion, Maintenance of nutrition & electrolyte balance (IV fluids), Drug therapy, and Treatment of complication.'"
+                },
+                {
+                    question: "Loperamide works as an antidiarrheal by:",
+                    options: [
+                        "Being a nonabsorbable salt that holds water in the intestine",
+                        "Reducing peristalsis by stimulating opioid receptors in the bowel",
+                        "Replacing electrolytes lost in diarrhea",
+                        "Increasing absorption of fluid"
+                    ],
+                    correct: 1,
+                    rationale: "The lecture states that loperamide works by reducing peristalsis 'by stimulating opioid receptors in the bowel' as an anti-motility agent."
+                },
+                {
+                    question: "Oral Rehydration Salt (ORS) works by:",
+                    options: [
+                        "Reducing peristalsis by stimulating opioid receptors",
+                        "Being isotonic or hypotonic citrate, bicarbonate",
+                        "Being a surface-active agent that becomes emulsified with the stool",
+                        "Being a potent stimulant of the colon"
+                    ],
+                    correct: 1,
+                    rationale: "According to the lecture, ORS is 'isotonic or hypotonic citrate, bicarbonate' used for rehydration in diarrhea."
+                }
+            ]
+        };
+
+        // Quiz State
+        let currentSection = '';
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let questions = [];
+        let userAnswers = [];
+        let questionOrder = [];
+        let timerInterval;
+        let seconds = 0;
+        let isAnswered = false;
+        let currentStreak = 0;
+        let bestStreak = 0;
+
+        // DOM Elements
+        const quizStart = document.getElementById('quizStart');
+        const quizBody = document.getElementById('quizBody');
+        const quizResult = document.getElementById('quizResult');
+        const quizTitle = document.getElementById('quizTitle');
+        const currentQuestionEl = document.getElementById('currentQuestion');
+        const totalQuestionsEl = document.getElementById('totalQuestions');
+        const questionNumberEl = document.getElementById('questionNumber');
+        const questionTextEl = document.getElementById('questionText');
+        const optionsContainerEl = document.getElementById('optionsContainer');
+        const feedbackContainerEl = document.getElementById('feedbackContainer');
+        const feedbackTitleEl = document.getElementById('feedbackTitle');
+        const feedbackTextEl = document.getElementById('feedbackText');
+        const progressBarEl = document.getElementById('progressBar');
+        const scoreDisplayEl = document.getElementById('scoreDisplay');
+        const prevBtnEl = document.getElementById('prevBtn');
+        const nextBtnEl = document.getElementById('nextBtn');
+        const skipBtnEl = document.getElementById('skipBtn');
+        const menuBtnEl = document.getElementById('menuBtn');
+        const performanceProgressEl = document.getElementById('performanceProgress');
+        const performanceTextEl = document.getElementById('performanceText');
+        const timerProgressEl = document.getElementById('timerProgress');
+        const timerTextEl = document.getElementById('timerText');
+        const streakProgressEl = document.getElementById('streakProgress');
+        const streakTextEl = document.getElementById('streakText');
+        const streakIndicatorEl = document.getElementById('streakIndicator');
+        const streakMessageEl = document.getElementById('streakMessage');
+        const scoreDisplayFinalEl = document.getElementById('scoreDisplayFinal');
+        const correctAnswersEl = document.getElementById('correctAnswers');
+        const incorrectAnswersEl = document.getElementById('incorrectAnswers');
+        const skippedAnswersEl = document.getElementById('skippedAnswers');
+        const bestStreakEl = document.getElementById('bestStreak');
+        const reviewContainerEl = document.getElementById('reviewContainer');
+        const resultMessageEl = document.getElementById('resultMessage');
+        const celebrationEl = document.getElementById('celebration');
+
+        // Start Quiz
+        function startQuiz(section) {
+            currentSection = section;
+            questions = [...quizData[section]];
+            
+            // Randomize questions
+            questionOrder = Array.from({length: questions.length}, (_, i) => i);
+            shuffleArray(questionOrder);
+            
+            // Reset state
+            currentQuestionIndex = 0;
+            score = 0;
+            userAnswers = new Array(questions.length).fill(null);
+            isAnswered = false;
+            seconds = 0;
+            currentStreak = 0;
+            bestStreak = 0;
+            
+            // Update UI
+            quizTitle.textContent = `${section === 'respiratory' ? 'Respiratory System' : 'Gastrointestinal System'} Quiz`;
+            totalQuestionsEl.textContent = questions.length;
+            
+            // Show quiz body
+            quizStart.classList.add('hidden');
+            quizBody.classList.remove('hidden');
+            quizResult.classList.add('hidden');
+            
+            // Start timer
+            startTimer();
+            
+            // Load first question
+            loadQuestion();
+            
+            // Change background color
+            changeBackgroundColor();
+        }
+
+        // Shuffle array
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        // Load Question
+        function loadQuestion() {
+            if (currentQuestionIndex >= questions.length) {
+                showResults();
+                return;
+            }
+            
+            const questionIndex = questionOrder[currentQuestionIndex];
+            const question = questions[questionIndex];
+            
+            // Update question info
+            currentQuestionEl.textContent = currentQuestionIndex + 1;
+            questionNumberEl.textContent = `Question ${currentQuestionIndex + 1} of ${questions.length}`;
+            questionTextEl.textContent = question.question;
+            
+            // Update progress
+            const progress = ((currentQuestionIndex) / questions.length) * 100;
+            progressBarEl.style.width = `${progress}%`;
+            
+            // Update performance circle
+            updatePerformanceCircle();
+            
+            // Clear options
+            optionsContainerEl.innerHTML = '';
+            
+            // Randomize options
+            const optionOrder = Array.from({length: question.options.length}, (_, i) => i);
+            shuffleArray(optionOrder);
+            
+            // Create option elements
+            optionOrder.forEach((optionIndex, displayIndex) => {
+                const optionEl = document.createElement('div');
+                optionEl.className = 'option';
+                optionEl.dataset.index = optionIndex;
+                
+                const optionLetterEl = document.createElement('div');
+                optionLetterEl.className = 'option-letter';
+                optionLetterEl.textContent = String.fromCharCode(65 + displayIndex); // A, B, C, D
+                
+                const optionTextEl = document.createElement('div');
+                optionTextEl.className = 'option-text';
+                optionTextEl.textContent = question.options[optionIndex];
+                
+                const optionFeedbackEl = document.createElement('div');
+                optionFeedbackEl.className = 'option-feedback';
+                
+                optionEl.appendChild(optionLetterEl);
+                optionEl.appendChild(optionTextEl);
+                optionEl.appendChild(optionFeedbackEl);
+                
+                optionEl.addEventListener('click', () => selectOption(optionIndex));
+                
+                optionsContainerEl.appendChild(optionEl);
+            });
+            
+            // Reset state
+            isAnswered = false;
+            feedbackContainerEl.classList.remove('show');
+            nextBtnEl.disabled = true;
+            
+            // Update navigation buttons
+            prevBtnEl.disabled = currentQuestionIndex === 0;
+            
+            // Check if question was already answered
+            if (userAnswers[questionIndex] !== null) {
+                const selectedOption = userAnswers[questionIndex];
+                selectOption(selectedOption, true);
+            }
+        }
+
+        // Select Option
+        function selectOption(optionIndex, isReview = false) {
+            if (isAnswered && !isReview) return;
+            
+            const questionIndex = questionOrder[currentQuestionIndex];
+            const question = questions[questionIndex];
+            
+            // Mark as answered
+            isAnswered = true;
+            userAnswers[questionIndex] = optionIndex;
+            
+            // Update UI
+            const optionEls = document.querySelectorAll('.option');
+            optionEls.forEach(optionEl => {
+                const index = parseInt(optionEl.dataset.index);
+                optionEl.classList.remove('selected', 'correct', 'incorrect');
+                
+                const feedbackEl = optionEl.querySelector('.option-feedback');
+                
+                if (index === optionIndex) {
+                    optionEl.classList.add('selected');
+                    
+                    if (index === question.correct) {
+                        optionEl.classList.add('correct');
+                        feedbackEl.textContent = '👍';
+                        
+                        if (!isReview) {
+                            score++;
+                            currentStreak++;
+                            if (currentStreak > bestStreak) {
+                                bestStreak = currentStreak;
+                            }
+                            scoreDisplayEl.textContent = `Score: ${score}`;
+                            updateStreakCircle();
+                            showStreakIndicator();
+                            createConfetti();
+                        }
+                    } else {
+                        optionEl.classList.add('incorrect');
+                        feedbackEl.textContent = '😤';
+                        if (!isReview) {
+                            currentStreak = 0;
+                            updateStreakCircle();
+                        }
+                    }
+                } else if (index === question.correct) {
+                    optionEl.classList.add('correct');
+                    feedbackEl.textContent = '👍';
+                }
+            });
+            
+            // Show feedback
+            showFeedback(optionIndex === question.correct, question.rationale);
+            
+            // Enable next button
+            nextBtnEl.disabled = false;
+        }
+
+        // Show Feedback
+        function showFeedback(isCorrect, rationale) {
+            feedbackContainerEl.classList.add('show');
+            
+            if (isCorrect) {
+                feedbackTitleEl.innerHTML = '<span style="color: var(--success-color);">👍 Correct!</span>';
+            } else {
+                feedbackTitleEl.innerHTML = '<span style="color: var(--error-color);">😤 Incorrect</span>';
+            }
+            
+            feedbackTextEl.textContent = rationale;
+        }
+
+        // Next Question
+        function nextQuestion() {
+            currentQuestionIndex++;
+            loadQuestion();
+        }
+
+        // Previous Question
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion();
+            }
+        }
+
+        // Skip Question
+        function skipQuestion() {
+            const questionIndex = questionOrder[currentQuestionIndex];
+            userAnswers[questionIndex] = -1; // Mark as skipped
+            currentStreak = 0;
+            updateStreakCircle();
+            nextQuestion();
+        }
+
+        // Show Main Menu
+        function showMainMenu() {
+            stopTimer();
+            quizBody.classList.add('hidden');
+            quizResult.classList.add('hidden');
+            quizStart.classList.remove('hidden');
+            streakIndicatorEl.classList.remove('show');
+        }
+
+        // Start Timer
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                seconds++;
+                updateTimerCircle();
+            }, 1000);
+        }
+
+        // Stop Timer
+        function stopTimer() {
+            clearInterval(timerInterval);
+        }
+
+        // Update Timer Circle
+        function updateTimerCircle() {
+            const minutes = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            const timeString = `${minutes}:${secs.toString().padStart(2, '0')}`;
+            timerTextEl.textContent = timeString;
+            
+            // Update circle progress (max 30 minutes = 1800 seconds)
+            const maxTime = 1800;
+            const progress = Math.min(seconds / maxTime, 1);
+            const circumference = 2 * Math.PI * 26;
+            const offset = circumference - (progress * circumference);
+            timerProgressEl.style.strokeDashoffset = offset;
+        }
+
+        // Update Performance Circle
+        function updatePerformanceCircle() {
+            const answered = userAnswers.filter(a => a !== null && a !== -1).length;
+            const correct = userAnswers.filter((a, i) => {
+                if (a === null || a === -1) return false;
+                const questionIndex = questionOrder[i];
+                return a === questions[questionIndex].correct;
+            }).length;
+            
+            const percentage = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+            performanceTextEl.textContent = `${percentage}%`;
+            
+            const circumference = 2 * Math.PI * 26;
+            const offset = circumference - ((percentage / 100) * circumference);
+            performanceProgressEl.style.strokeDashoffset = offset;
+        }
+
+        // Update Streak Circle
+        function updateStreakCircle() {
+            streakTextEl.textContent = currentStreak;
+            
+            const maxStreak = 10;
+            const progress = Math.min(currentStreak / maxStreak, 1);
+            const circumference = 2 * Math.PI * 26;
+            const offset = circumference - (progress * circumference);
+            streakProgressEl.style.strokeDashoffset = offset;
+        }
+
+        // Show Streak Indicator
+        function showStreakIndicator() {
+            if (currentStreak >= 3) {
+                streakMessageEl.textContent = `Streak: ${currentStreak} 🔥`;
+                streakIndicatorEl.classList.add('show');
+                
+                setTimeout(() => {
+                    streakIndicatorEl.classList.remove('show');
+                }, 3000);
+            }
+        }
+
+        // Show Results
+        function showResults() {
+            stopTimer();
+            
+            // Calculate stats
+            let correct = 0;
+            let incorrect = 0;
+            let skipped = 0;
+            
+            userAnswers.forEach(answer => {
+                if (answer === -1) {
+                    skipped++;
+                } else if (answer !== null) {
+                    const questionIndex = questionOrder[userAnswers.indexOf(answer)];
+                    if (answer === questions[questionIndex].correct) {
+                        correct++;
+                    } else {
+                        incorrect++;
+                    }
+                }
+            });
+            
+            // Update UI
+            quizBody.classList.add('hidden');
+            quizResult.classList.remove('hidden');
+            
+            const percentage = Math.round((correct / questions.length) * 100);
+            scoreDisplayFinalEl.textContent = `${percentage}%`;
+            correctAnswersEl.textContent = correct;
+            incorrectAnswersEl.textContent = incorrect;
+            skippedAnswersEl.textContent = skipped;
+            bestStreakEl.textContent = bestStreak;
+            
+            // Set result message
+            if (percentage >= 80) {
+                resultMessageEl.textContent = "Excellent work! You have a strong understanding of the material.";
+            } else if (percentage >= 60) {
+                resultMessageEl.textContent = "Good job! You have a solid grasp of the concepts.";
+            } else if (percentage >= 40) {
+                resultMessageEl.textContent = "Not bad! Review the material to improve your understanding.";
+            } else {
+                resultMessageEl.textContent = "Keep studying! Review the lecture materials to strengthen your knowledge.";
+            }
+            
+            // Create celebration
+            createCelebration();
+        }
+
+        // Review Answers
+        function reviewAnswers() {
+            reviewContainerEl.innerHTML = '';
+            reviewContainerEl.classList.toggle('hidden');
+            
+            if (reviewContainerEl.classList.contains('hidden')) return;
+            
+            // Create review items
+            questionOrder.forEach((questionIndex, displayIndex) => {
+                const question = questions[questionIndex];
+                const userAnswer = userAnswers[questionIndex];
+                
+                const reviewItemEl = document.createElement('div');
+                reviewItemEl.className = 'review-item';
+                
+                const reviewQuestionEl = document.createElement('div');
+                reviewQuestionEl.className = 'review-question';
+                reviewQuestionEl.textContent = `Question ${displayIndex + 1}: ${question.question}`;
+                
+                const reviewAnswerEl = document.createElement('div');
+                reviewAnswerEl.className = 'review-answer';
+                
+                if (userAnswer === -1) {
+                    reviewAnswerEl.innerHTML = '<span class="review-incorrect">❌ Skipped</span>';
+                } else if (userAnswer === null) {
+                    reviewAnswerEl.innerHTML = '<span class="review-incorrect">❌ Not answered</span>';
+                } else if (userAnswer === question.correct) {
+                    reviewAnswerEl.innerHTML = `<span class="review-correct">✅ Your answer: ${question.options[userAnswer]}</span>`;
+                } else {
+                    reviewAnswerEl.innerHTML = `<span class="review-incorrect">❌ Your answer: ${question.options[userAnswer]}</span>`;
+                }
+                
+                const correctAnswerEl = document.createElement('div');
+                correctAnswerEl.className = 'review-answer';
+                correctAnswerEl.innerHTML = `<span class="review-correct">✅ Correct answer: ${question.options[question.correct]}</span>`;
+                
+                const rationaleEl = document.createElement('div');
+                rationaleEl.style.marginTop = '10px';
+                rationaleEl.style.fontStyle = 'italic';
+                rationaleEl.textContent = question.rationale;
+                
+                reviewItemEl.appendChild(reviewQuestionEl);
+                reviewItemEl.appendChild(reviewAnswerEl);
+                reviewItemEl.appendChild(correctAnswerEl);
+                reviewItemEl.appendChild(rationaleEl);
+                
+                reviewContainerEl.appendChild(reviewItemEl);
+            });
+        }
+
+        // Retake Quiz
+        function retakeQuiz() {
+            startQuiz(currentSection);
+        }
+
+        // Create Confetti
+        function createConfetti() {
+            const colors = ['#4a6cf7', '#6c63ff', '#28a745', '#ffc107', '#dc3545'];
+            
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = `${Math.random() * 100}%`;
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDuration = `${Math.random() * 2 + 2}s`;
+                    
+                    celebrationEl.appendChild(confetti);
+                    
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 3000);
+                }, i * 50);
+            }
+        }
+
+        // Create Celebration
+        function createCelebration() {
+            celebrationEl.classList.remove('hidden');
+            createConfetti();
+            
+            setTimeout(() => {
+                celebrationEl.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Change Background Color
+        function changeBackgroundColor() {
+            const colors = [
+                'linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)',
+                'linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)',
+                'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)',
+                'linear-gradient(135deg, #d299c2 0%, #fef9d7 100%)',
+                'linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%)',
+                'linear-gradient(135deg, #fddb92 0%, #d1fdff 100%)',
+                'linear-gradient(135deg, #9890e3 0%, #b1f4cf 100%)',
+                'linear-gradient(135deg, #ebc0fd 0%, #d9ded8 100%)',
+                'linear-gradient(135deg, #96fbc4 0%, #f9f586 100%)',
+                'linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)'
+            ];
+            
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            document.body.style.background = randomColor;
+        }
+    </script>
+</body>
+</html>
